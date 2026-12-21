@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titration Concentration Problem Solver</title>
+<style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#eceefc;color:#1c2145;line-height:1.55}main{max-width:860px;margin:auto;padding:28px 18px 48px}.card{background:#fff;border:1px solid #ccd1f2;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 4px 18px #0001}h1{font-size:2.1rem;line-height:1.1}.formula{font-size:1.15rem;font-weight:700;background:#dde1fb;padding:14px;border-radius:12px}label{display:block;font-weight:650;margin:14px 0 5px}input,select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #9aa3d9;border-radius:9px;font-size:1rem}button{background:#3f51b5;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:18px}#out{white-space:pre-wrap;background:#f5f6ff;border-left:5px solid #3f51b5;padding:16px;border-radius:10px;margin-top:18px;min-height:80px}details{margin:10px 0}footer{font-size:.92rem;color:#4c527a}</style></head>
+<body><main><h1>Titration Concentration Problem Solver</h1>
+<p>Concentration links moles and volume. The key step in titration calculations is converting the titre from cm³ to dm³ by dividing by 1000.</p>
+<div class="card"><p class="formula">moles = concentration (mol/dm³) × volume (dm³) &nbsp;|&nbsp; volume (dm³) = volume (cm³) ÷ 1000</p>
+<label for="mode">What do you want to find?</label><select id="mode"><option value="moles">Moles from concentration and volume</option><option value="conc">Concentration from moles and volume</option><option value="vol">Volume from moles and concentration</option></select>
+<label for="conc">Concentration (mol/dm³)</label><input id="conc" type="number" step="any" value="0.1">
+<label for="volCm">Volume / titre (cm³)</label><input id="volCm" type="number" step="any" value="25">
+<label for="moles">Moles (mol)</label><input id="moles" type="number" step="any" value="0.0025">
+<button onclick="solve()">Solve with worked steps</button><div id="out" aria-live="polite">Choose a mode, then solve.</div></div>
+<div class="card"><h2>Using it in a titration</h2><p>Work out moles of the known solution from its concentration and titre. Use the equation's mole ratio to get moles of the unknown, then divide by its volume in dm³ to find its concentration.</p>
+<h2>Common mistakes</h2><ul><li>Forgetting to divide cm³ by 1000, giving an answer 1000 times too big.</li><li>Using the rough titre instead of the mean of concordant titres.</li><li>Ignoring the mole ratio from the balanced equation.</li></ul>
+<h2>Practice</h2>
+<details><summary>1. 0.2 mol/dm³, 30 cm³. Moles?</summary><p>30 cm³ = 0.030 dm³; moles = 0.2 × 0.030 = 0.006 mol.</p></details>
+<details><summary>2. 0.004 mol in 25 cm³. Concentration?</summary><p>25 cm³ = 0.025 dm³; concentration = 0.004 ÷ 0.025 = 0.16 mol/dm³.</p></details>
+<details><summary>3. 0.001 mol of 0.05 mol/dm³ solution. Volume?</summary><p>Volume = 0.001 ÷ 0.05 = 0.02 dm³ = 20 cm³.</p></details></div>
+<footer><p>Original single-file study tool by samirhail917-collab, released under the MIT licence. Design feedback is credited in the README; please report unclear steps or errors through this repository's Issues page.</p></footer></main>
+<script>const $=id=>document.getElementById(id);const fmt=x=>Number(x.toPrecision(6)).toString();
+function solve(){const mode=$('mode').value,c=parseFloat($('conc').value),vcm=parseFloat($('volCm').value),n=parseFloat($('moles').value);let lines=[];
+if(mode==='moles'){if(!(c>0&&vcm>0))return show('Enter a positive concentration and volume.');const v=vcm/1000,ans=c*v;
+ lines=[`Step 1: convert volume: ${fmt(vcm)} cm³ ÷ 1000 = ${fmt(v)} dm³.`,`Step 2: moles = concentration × volume = ${fmt(c)} × ${fmt(v)}`,`Answer: ${fmt(ans)} mol.`,`Check: ${fmt(ans)} ÷ ${fmt(v)} = ${fmt(ans/v)} mol/dm³, back to the concentration.`];}
+else if(mode==='conc'){if(!(n>0&&vcm>0))return show('Enter positive moles and volume.');const v=vcm/1000,ans=n/v;
+ lines=[`Step 1: convert volume: ${fmt(vcm)} cm³ ÷ 1000 = ${fmt(v)} dm³.`,`Step 2: concentration = moles ÷ volume = ${fmt(n)} ÷ ${fmt(v)}`,`Answer: ${fmt(ans)} mol/dm³.`,`Check: ${fmt(ans)} × ${fmt(v)} = ${fmt(ans*v)} mol, back to the moles.`];}
+else{if(!(n>0&&c>0))return show('Enter positive moles and concentration.');const v=n/c;
+ lines=[`Step 1: volume = moles ÷ concentration = ${fmt(n)} ÷ ${fmt(c)}`,`Answer: ${fmt(v)} dm³, which is ${fmt(v*1000)} cm³.`,`Check: ${fmt(c)} × ${fmt(v)} = ${fmt(c*v)} mol, back to the moles.`];}
+show(lines.join('\n'));}
+function show(s){$('out').textContent=s;}
+</script></body></html>
